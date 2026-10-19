@@ -1,0 +1,47 @@
+/* Tokens from DESIGN.md: cream canvas, warm ink, coral accent, warm dark surfaces. */
+@theme {
+  --color-surface: #faf9f5;
+  --color-panel: #f5f0e8;
+  --color-panel-hover: #efe9de;
+  --color-line: #e6dfd8;
+  --color-ink: #141413;
+  --color-mute: #6c6a64;
+  --color-accent: #cc785c;
+  --color-accent-strong: #a9583e;
+  --color-accent-soft: #f6e9e2;
+  --color-success: #5db872;
+  --color-danger-soft: #f8e7e4;
+  --color-danger: #c64545;
+  --color-code: #1f1e1b;
+  --color-code-head: #252320;
+  --color-code-line: #34312c;
+  --color-code-ink: #faf9f5;
+  --color-code-mute: #a09d96;
+  --font-sans: Inter, StyreneB, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: Copernicus, "Tiempos Headline", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+:root,
+:host {
+  color-scheme: light;
+}
+
+/* lib/theme.ts sets data-theme on <html>, or on the shadow host of the in-page tools. */
+:root[data-theme="dark"],
+:host([data-theme="dark"]) {
+  color-scheme: dark;
+  --color-surface: #181715;
+  --color-panel: #1f1e1b;
+  --color-panel-hover: #252320;
+  --color-line: #34312c;
+  --color-ink: #faf9f5;
+  --color-mute: #a09d96;
+  --color-accent: #cc785c;
+  --color-accent-strong: #e09a80;
+  --color-accent-soft: #33251f;
+  --color-danger-soft: #3a201e;
+  --color-danger: #e47c7c;
+  --color-code: #12110f;
+  --color-code-head: #1f1e1b;
+}
