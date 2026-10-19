@@ -30,6 +30,7 @@ import { deleteChat, listChats, pendingPromptItem, saveChat, settingsItem } from
 import type { Attachment, Chat, Message, Settings } from '@/lib/types';
 import { type ActiveTab, useActiveTab } from '@/lib/useActiveTab';
 import { useSettings } from '@/lib/useSettings';
+import { seekVideo, videoId } from '@/lib/youtube';
 import { ConnectBanner, ErrorNote, PageHeader } from './ui';
 
 const uid = () => crypto.randomUUID();
@@ -138,7 +139,7 @@ export default function App() {
     [settings, busy, refreshList],
   );
 
-  // Pick up prompts queued by the context menu.
+  // Pick up prompts queued by the context menu and the YouTube button.
   const sendRef = useRef(send);
   sendRef.current = send;
   useEffect(() => {
@@ -147,7 +148,7 @@ export default function App() {
       const pending = await pendingPromptItem.getValue();
       if (!pending) return;
       await pendingPromptItem.setValue(null);
-      void sendRef.current(pending.prompt, { fresh: true });
+      void sendRef.current(pending.prompt, { fresh: true, attachments: pending.page && [pageAttachment(pending.page)] });
     };
     void take();
     return pendingPromptItem.watch((v) => v && void take());
@@ -172,6 +173,8 @@ export default function App() {
   if (!settings) return null;
   const ready = isConfigured(settings);
   const lastId = chat.messages.at(-1)?.id;
+  // A chat about a YouTube video: time stamps in replies play the video from that point.
+  const video = chat.messages.flatMap((m) => m.attachments ?? []).find((a) => a.url && videoId(a.url))?.url;
 
   return (
     <div className="flex h-screen min-w-0 flex-1 flex-col text-ink">
@@ -204,6 +207,7 @@ export default function App() {
                 <Bubble
                   key={m.id}
                   message={m}
+                  video={video}
                   streaming={busy && m.id === lastId}
                   canRegenerate={!busy && m.id === lastId && m.role === 'assistant'}
                   onRegenerate={regenerate}
@@ -286,8 +290,8 @@ function EmptyState({ ready, onPick }: { ready: boolean; onPick: (text: string) 
   );
 }
 
-function Bubble(props: { message: Message; streaming: boolean; canRegenerate: boolean; onRegenerate: () => void }) {
-  const { message, streaming } = props;
+function Bubble(props: { message: Message; video?: string; streaming: boolean; canRegenerate: boolean; onRegenerate: () => void }) {
+  const { message, streaming, video } = props;
   const [copied, setCopied] = useState(false);
 
   if (message.role === 'user') {
@@ -314,7 +318,7 @@ function Bubble(props: { message: Message; streaming: boolean; canRegenerate: bo
       <Logo size={22} />
       <div className="min-w-0 flex-1">
         {message.content ? (
-          <Markdown>{message.content}</Markdown>
+          <Markdown onTime={video ? (s) => void seekVideo(video, s) : undefined}>{message.content}</Markdown>
         ) : streaming && !message.error ? (
           <TypingDots />
         ) : null}

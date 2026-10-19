@@ -11,6 +11,23 @@ export function videoTitle(title: string): string {
   return title.replace(/^\(\d+\)\s*/, '').replace(/ - YouTube$/, '');
 }
 
+/** Message the YouTube content script answers: it moves the player to `seconds` when it shows video `id`. */
+export const SEEK_MESSAGE = 'openside:seek';
+
+/** "3:12" or "1:03:12" in seconds. */
+export function toSeconds(time: string): number {
+  return time.split(':').reduce((total, part) => total * 60 + Number(part), 0);
+}
+
+/** Plays the video from `at` seconds in the active tab. When the tab shows another page, a new tab opens the video there. */
+export async function seekVideo(url: string, at: number): Promise<void> {
+  const id = videoId(url);
+  if (!id) return;
+  const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+  const done = tab?.id !== undefined && (await browser.tabs.sendMessage(tab.id, { type: SEEK_MESSAGE, id, seconds: at }).catch(() => false));
+  if (!done) await browser.tabs.create({ url: `https://www.youtube.com/watch?v=${id}&t=${at}s` });
+}
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
@@ -75,7 +92,7 @@ export async function readVideo(id: string, captions: Map<string, string>): Prom
     url: page.url,
     video: true,
     text: transcript
-      ? `Transcript of the YouTube video "${title}":\n\n${transcript}`
+      ? `Transcript of the YouTube video "${title}". Each paragraph starts with its time. When you refer to a part of the video, give its time in square brackets, like [3:12].\n\n${transcript}`
       : `This YouTube video has no transcript. Text on the page:\n\n${page.text}`,
   };
 }

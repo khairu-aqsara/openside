@@ -1,3 +1,5 @@
+import type { PageText } from './page';
+
 export interface Settings {
   /** Base URL of any OpenAI-compatible API, for example https://api.openai.com/v1 */
   baseUrl: string;
@@ -66,10 +68,12 @@ export interface Chat {
   messages: Message[];
 }
 
-/** A prompt handed from the background script (context menu) to the side panel. */
+/** A prompt handed from the background script (context menu, YouTube button) to the side panel. */
 export interface PendingPrompt {
   prompt: string;
   createdAt: number;
+  /** Page text the side panel sends with the prompt, as an attachment. */
+  page?: PageText;
 }
 
 export interface PageTools {

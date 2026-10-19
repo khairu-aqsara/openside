@@ -2,7 +2,8 @@ import { isValidElement, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import rehypeHighlight from 'rehype-highlight';
 import remarkGfm from 'remark-gfm';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Play } from 'lucide-react';
+import { toSeconds } from '@/lib/youtube';
 
 const LANGUAGE_NAMES: Record<string, string> = {
   js: 'JavaScript', javascript: 'JavaScript', jsx: 'JSX', ts: 'TypeScript', typescript: 'TypeScript', tsx: 'TSX',
@@ -12,16 +13,36 @@ const LANGUAGE_NAMES: Record<string, string> = {
   yml: 'YAML', md: 'Markdown', markdown: 'Markdown', diff: 'Diff',
 };
 
-/** Assistant text as Markdown, with highlighted code blocks. */
-export function Markdown({ children }: { children: string }) {
+/** A video time stamp like [3:12] or [1:03:12], not already a link. */
+const TIME = /\[((?:\d{1,2}:)?\d{1,2}:\d{2})\](?!\()/g;
+
+/** Assistant text as Markdown, with highlighted code blocks. With `onTime`, video time stamps become buttons. */
+export function Markdown({ children, onTime }: { children: string; onTime?: (seconds: number) => void }) {
+  const text = onTime ? children.replace(TIME, (_, t: string) => `[${t}](#t=${toSeconds(t)})`) : children;
   return (
     <div className="md">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeHighlight]}
-        components={{ pre: CodeBlock, a: (p) => <a {...p} target="_blank" rel="noreferrer" /> }}
+        components={{
+          pre: CodeBlock,
+          a: ({ node: _, href, children, ...p }) =>
+            onTime && href?.startsWith('#t=') ? (
+              <button
+                type="button"
+                title="Play from here"
+                onClick={() => onTime(Number(href.slice(3)))}
+                className="inline-flex items-center gap-0.5 rounded-md bg-accent-soft px-1.5 align-baseline font-mono text-[12px] font-medium text-accent transition-colors hover:bg-accent hover:text-white"
+              >
+                <Play size={9} fill="currentColor" />
+                {children}
+              </button>
+            ) : (
+              <a {...p} href={href} target="_blank" rel="noreferrer">{children}</a>
+            ),
+        }}
       >
-        {children}
+        {text}
       </ReactMarkdown>
     </div>
   );

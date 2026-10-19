@@ -41,3 +41,7 @@ export function renderPrompt(p: Prompt, vars: { text: string; language: string; 
 export function summarizePagePrompt(title: string, url: string, body: string): string {
   return `Summarize this web page.\n\nTitle: ${title}\nURL: ${url}\n\nGive a short overview, then the key points as bullets.\n\nPage text:\n${body}`;
 }
+
+/** Sent with the video transcript as an attachment. */
+export const SUMMARIZE_VIDEO_PROMPT =
+  'Summarize this video. Give a short overview, then the key points as bullets. Start each bullet with the time where that point begins, like [3:12].';

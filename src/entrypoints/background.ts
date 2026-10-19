@@ -1,6 +1,7 @@
+import { readTab } from '@/lib/page';
 import { isConfigured, streamChat } from '@/lib/providers';
-import { needsTone, renderPrompt, summarizePagePrompt } from '@/lib/prompts';
-import { GENERATE_PORT, OPEN_OPTIONS, type PortReply, type PortRequest } from '@/lib/remote';
+import { SUMMARIZE_VIDEO_PROMPT, needsTone, renderPrompt, summarizePagePrompt } from '@/lib/prompts';
+import { GENERATE_PORT, OPEN_OPTIONS, SUMMARIZE_VIDEO, type PortReply, type PortRequest } from '@/lib/remote';
 import { pendingPromptItem, promptsItem, settingsItem } from '@/lib/storage';
 import { TONES } from '@/lib/types';
 
@@ -86,7 +87,19 @@ export default defineBackground(() => {
     });
   });
 
-  browser.runtime.onMessage.addListener((message) => {
+  browser.runtime.onMessage.addListener((message, sender, reply) => {
     if (message === OPEN_OPTIONS) void browser.runtime.openOptionsPage();
+    const tabId = sender.tab?.id;
+    if (message !== SUMMARIZE_VIDEO || tabId === undefined) return;
+    // sidePanel.open() must run inside the user gesture, so call it before any await.
+    const opened = browser.sidePanel.open({ tabId });
+    void (async () => {
+      const page = await readTab(tabId, true);
+      await opened;
+      if (page) await pendingPromptItem.setValue({ prompt: SUMMARIZE_VIDEO_PROMPT, page, createdAt: Date.now() });
+    })()
+      .catch(console.error)
+      .finally(() => reply(null));
+    return true; // The button waits for the reply while the transcript loads.
   });
 });

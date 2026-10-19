@@ -7,13 +7,14 @@ import { followTheme } from '@/lib/theme';
 /**
  * Mounts a React tree in a shadow root on the page, so page styles and ours do not mix. Name it openside-*.
  * `css` is bundled with `?inline`: fetching a stylesheet from the extension at run time is blocked on some sites, such as YouTube.
+ * Without `anchor`, the UI sits at the end of <html>. With `anchor`, it goes inside that element and follows it as the page adds or removes it.
  */
-export async function mountPageUi(ctx: ContentScriptContext, name: `openside-${string}`, css: string, node: React.ReactNode) {
+export async function mountPageUi(ctx: ContentScriptContext, name: `openside-${string}`, css: string, node: React.ReactNode, anchor?: string) {
   const ui = await createShadowRootUi<Root>(ctx, {
     name,
     css,
     position: 'inline',
-    anchor: 'html',
+    anchor: anchor ?? 'html',
     onMount(container) {
       const root = createRoot(container);
       root.render(node);
@@ -22,7 +23,8 @@ export async function mountPageUi(ctx: ContentScriptContext, name: `openside-${s
     onRemove: (root) => root?.unmount(),
   });
   ctx.onInvalidated(followTheme(ui.shadowHost));
-  ui.mount();
+  if (anchor) ui.autoMount();
+  else ui.mount();
 }
 
 /** Stops a click from moving focus, so the page keeps its selection. */

@@ -4,6 +4,8 @@ import type { ChatTurn } from './providers';
 export const GENERATE_PORT = 'openside:generate';
 /** Runtime message that asks the background script to open the settings page. */
 export const OPEN_OPTIONS = 'openside:open-options';
+/** Runtime message from the YouTube button: open the side panel and summarize the sender's video. */
+export const SUMMARIZE_VIDEO = 'openside:summarize-video';
 
 export interface PortRequest {
   messages: ChatTurn[];

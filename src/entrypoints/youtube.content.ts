@@ -1,7 +1,7 @@
 import { PAGE_MESSAGE, readDocument } from '@/lib/page';
-import { readVideo, videoId, videoTitle } from '@/lib/youtube';
+import { SEEK_MESSAGE, readVideo, videoId, videoTitle } from '@/lib/youtube';
 
-/** Answers the page reader's message on YouTube, with the video transcript instead of the page text. */
+/** Answers the page reader's message on YouTube, with the video transcript instead of the page text. Seeks the player for chat time stamps. */
 export default defineContentScript({
   matches: ['https://www.youtube.com/*'],
   // Start early, so the observer sees the player's first caption request.
@@ -28,6 +28,15 @@ export default defineContentScript({
         void readVideo(id, captions).then(reply);
         return true; // Keeps the channel open for the async reply.
       }
+    });
+
+    browser.runtime.onMessage.addListener((msg: { type?: string; id?: string; seconds?: number }, _sender, reply) => {
+      if (msg?.type !== SEEK_MESSAGE) return;
+      const video = document.querySelector<HTMLVideoElement>('#movie_player video');
+      if (!video || videoId(location.href) !== msg.id) return reply(false);
+      video.currentTime = msg.seconds ?? 0;
+      void video.play().catch(() => undefined);
+      reply(true);
     });
   },
 });
