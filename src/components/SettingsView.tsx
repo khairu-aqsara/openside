@@ -45,11 +45,15 @@ export default function SettingsView() {
   if (!draft) return null;
   const update = (patch: Partial<Settings>) => setDraft({ ...draft, ...patch });
 
-  // Models belong to one endpoint, so a new URL clears the old list and selection.
+  // Models and keys belong to one endpoint, so a new URL clears the old list and selection,
+  // keeps the current key for the old URL, and restores the key saved for the new one.
   const setBaseUrl = (baseUrl: string) => {
     if (baseUrl.trim() === draft.baseUrl.trim()) return;
+    const keys = { ...draft.keys };
+    if (draft.apiKey.trim()) keys[norm(draft.baseUrl)] = draft.apiKey;
+    else delete keys[norm(draft.baseUrl)];
     setStatus({ kind: 'idle' });
-    setDraft({ ...draft, baseUrl, models: [], model: '' });
+    setDraft({ ...draft, baseUrl, keys, apiKey: keys[norm(baseUrl)] ?? '', models: [], model: '' });
   };
 
   const connect = async () => {

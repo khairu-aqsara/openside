@@ -4,6 +4,8 @@ export interface Settings {
   /** Base URL of any OpenAI-compatible API, for example https://api.openai.com/v1 */
   baseUrl: string;
   apiKey: string;
+  /** API key saved per base URL, so switching providers restores the right key. Missing in older settings. */
+  keys?: Record<string, string>;
   /** Currently selected model id. */
   model: string;
   /** Model ids loaded from the endpoint's /models route. */
