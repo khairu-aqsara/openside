@@ -34,9 +34,12 @@ const PROMPT_ICONS: Record<string, LucideIcon> = {
 };
 const iconOf = (p: Prompt) => PROMPT_ICONS[p.id] ?? Sparkle;
 
-/** Prompts whose result card has a Tone pill. Natural keeps the tone of the text. */
+/** Prompts without {{tone}} that still get a Tone pill. Their pill adds Natural, which keeps the tone of the text. */
 const TONE_PILL = ['improve', 'translate'];
 const hasTonePill = (p: Prompt | null): p is Prompt => !!p && TONE_PILL.includes(p.id) && !needsTone(p);
+/** Choices for the result card's Tone pill, or null when the card has no pill. */
+const toneOptions = (p: Prompt | null): readonly string[] | null =>
+  p && needsTone(p) ? TONES : hasTonePill(p) ? ['Natural', ...TONES] : null;
 
 interface Run {
   title: string;
@@ -140,7 +143,7 @@ export default function SelectionToolbar() {
   };
   const choose = (p: Prompt, tone?: string) => {
     if (needsTone(p) && !tone) setMenu(menu === `tone:${p.id}` ? null : `tone:${p.id}`);
-    else start({ title: tone ? `${p.name}: ${tone}` : p.name, prompt: p, tone });
+    else start({ title: p.name, prompt: p, tone });
   };
   const submitAsk = () => {
     const instruction = ask.trim();
@@ -263,8 +266,8 @@ export default function SelectionToolbar() {
           <header className="flex shrink-0 items-center gap-2 border-b border-line py-2 pl-3 pr-1.5">
             <Logo size={18} />
             <span className="min-w-0 flex-1 truncate font-medium">{run.title}</span>
-            {hasTonePill(run.prompt) && (
-              <Pill name="Tone" value={run.tone ?? 'Natural'} onChange={(tone) => start({ ...run, tone })} options={['Natural', ...TONES]} />
+            {toneOptions(run.prompt) && (
+              <Pill name="Tone" value={run.tone ?? 'Natural'} onChange={(tone) => start({ ...run, tone })} options={toneOptions(run.prompt)!} />
             )}
             <IconBtn label="Close" onClick={close}>
               <X size={15} />
