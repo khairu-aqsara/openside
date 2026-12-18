@@ -1,8 +1,31 @@
 # OpenSide
 
-OpenSide is an open-source AI sidebar for Chrome. You connect it to your own AI provider with your own API key. Your settings, prompts, and chat history stay in your browser.
+**A free, open-source AI sidebar for Chrome. Bring your own API key, and keep your data in your browser.**
 
-OpenSide is modelled on the Sider extension. It is local-first and has no account, no server, and no telemetry.
+Chat with your AI next to any web page. Rewrite, translate, and fix text where you type it. Draft email replies in Gmail and Outlook. Ask questions about a page, a PDF, or a YouTube video.
+
+![OpenSide side panel: Chat with code, Translate with a tone, and the dark theme](docs/screenshots/hero.png)
+
+## Why OpenSide exists
+
+Many AI sidebar extensions with these features are paid. You buy a subscription or credits from the extension maker, often on top of the AI you already use.
+
+OpenSide gives you the same everyday tools for free:
+
+- **No subscription.** You connect your own provider, such as OpenAI, OpenRouter, Gemini, DeepSeek, Groq, or Command Code, and pay that provider only for what you use.
+- **Free with a local model.** Connect Ollama, and the AI runs on your own computer at no cost.
+- **No account, no server, no telemetry.** Requests go straight from your browser to your provider. Your settings, prompts, and chat history stay in your browser.
+- **Open source.** You can read every line, change it, and build it yourself. The license is MIT.
+
+OpenSide is modelled on the Sider extension.
+
+## Quick start
+
+1. Build OpenSide and load it in Chrome. See [Install](#install).
+2. Click the OpenSide icon to open the side panel, and go to **Settings**.
+3. Pick a provider, paste your API key, click **Connect**, and pick a model.
+
+Then select text on any page, or start a chat.
 
 ## Features
 
@@ -22,8 +45,11 @@ Click the OpenSide icon in the toolbar to open the side panel. It has these page
 
 ### On web pages
 
+![The selection toolbar rewrites a message in a text box, with a tone you can change](docs/screenshots/toolbar.png)
+
 - **Right-click menu.** Select text, right-click, and choose **OpenSide** to run a prompt on it. Tone prompts have a submenu of tones. Right-click an empty part of a page and choose **Summarize this page with OpenSide**.
-- **Selection toolbar.** Select text on any site to show a small toolbar with icons for Ask AI and your prompts. In a text field or an editor, the result can **Replace** the selection or **Insert below** it. Undo works as usual.
+- **Selection toolbar.** Select text on any site to show a small toolbar with icons for Ask AI and your prompts. In a text field or an editor, the result can **Replace** the selection or **Insert below** it. Undo works as usual. Improve writing, Translate, and Change tone have a **Tone** pill in the result card: pick another tone, and the result is written again.
+- **Summarize a YouTube video.** On a YouTube video page, a **Summarize video** button under the title opens the side panel and summarizes the video from its transcript. Time stamps such as [3:12] in the summary are links: click one to play the video from that point.
 - **AI Reply for email.** In Gmail and Outlook on the web, an **AI Reply** button appears on an open email. It shows the sender's intent, suggests reply ideas, and writes a draft in the tone, length, and role you pick. **Insert** puts the draft in the reply box.
 
 ### Prompts
@@ -78,6 +104,8 @@ The design follows [`DESIGN.md`](DESIGN.md): the Bloom theme, with warm off-whit
 
 ## Supported providers
 
+![Settings with one-click providers, and the prompt manager](docs/screenshots/settings-prompts.png)
+
 OpenSide works with any API that is compatible with the OpenAI Chat Completions API. Settings has presets for these providers:
 
 | Provider | Base URL |
@@ -116,6 +144,8 @@ OpenSide is not in the Chrome Web Store yet. Build it from source and load it as
 ### Build
 
 ```bash
+git clone https://github.com/khairu-aqsara/openside.git
+cd openside
 pnpm install
 pnpm build
 ```
