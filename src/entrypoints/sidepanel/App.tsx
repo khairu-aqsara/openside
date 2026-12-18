@@ -263,7 +263,7 @@ function EmptyState({ ready, onPick }: { ready: boolean; onPick: (text: string) 
   return (
     <div className="px-5 pb-6 pt-14">
       <Logo size={44} />
-      <h1 className="mt-4 font-serif text-[28px] leading-tight tracking-[-0.3px]">Hi, how can I help?</h1>
+      <h1 className="mt-4 text-[28px] leading-tight">Hi, how can I help?</h1>
       {ready ? (
         <>
           <p className="mt-1 text-sm text-mute">Ask anything, or select text on a page and right-click it.</p>
@@ -354,7 +354,7 @@ export function TypingDots() {
   return (
     <div className="flex h-6 items-center gap-1" aria-label="Generating">
       {[0, 150, 300].map((delay) => (
-        <span key={delay} className="size-1.5 animate-bounce rounded-full bg-mute" style={{ animationDelay: `${delay}ms` }} />
+        <span key={delay} className="size-1.5 animate-pulse rounded-full bg-mute" style={{ animationDelay: `${delay}ms` }} />
       ))}
     </div>
   );
@@ -591,7 +591,7 @@ function Composer(props: {
               onClick={submit}
               disabled={!canSend}
               title="Send"
-              className="grid size-8 place-items-center rounded-full bg-accent text-white transition hover:bg-accent-strong active:scale-95 disabled:bg-panel-hover disabled:text-mute"
+              className="grid size-8 place-items-center rounded-full rubber text-accent-ink transition disabled:bg-panel-hover disabled:text-mute"
             >
               <ArrowUp size={17} strokeWidth={2.4} />
             </button>
@@ -690,7 +690,7 @@ function HistoryList(props: {
         ) : (
           [...groups].map(([group, list]) => (
             <section key={group} className="mt-2">
-              <p className="px-2 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-mute">{group}</p>
+              <p className="px-2 pb-1 pt-2 text-xs font-medium text-mute">{group}</p>
               <ul className="space-y-0.5">
                 {list.map((c) => {
                   const last = c.messages.at(-1)?.content.replace(/[*_`#>]/g, '').replace(/\s+/g, ' ').trim();

@@ -298,7 +298,7 @@ export default function SelectionToolbar() {
                       <button
                         onMouseDown={keepFocus}
                         onClick={() => apply('replace')}
-                        className="rounded-lg bg-accent px-3 py-1 text-xs font-medium text-white hover:bg-accent-strong"
+                        className="rounded-lg rubber px-3 py-1 text-xs font-medium text-accent-ink"
                       >
                         Replace
                       </button>
@@ -340,7 +340,7 @@ export default function SelectionToolbar() {
               type="submit"
               disabled={!ask.trim()}
               aria-label="Send"
-              className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-white transition-colors hover:bg-accent-strong disabled:bg-panel-hover disabled:text-mute"
+              className="grid size-7 shrink-0 place-items-center rounded-full rubber text-accent-ink transition-colors disabled:bg-panel-hover disabled:text-mute"
             >
               <ArrowUp size={14} />
             </button>

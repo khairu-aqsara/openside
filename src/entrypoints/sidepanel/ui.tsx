@@ -26,7 +26,7 @@ export function ErrorNote({ text, onRetry }: { text: string; onRetry?: () => voi
             </button>
           )}
           {toSettings && (
-            <button onClick={openSettings} className="rounded-lg bg-danger px-3 py-1 text-xs font-medium text-white hover:brightness-110">
+            <button onClick={openSettings} className="rounded-lg bg-danger px-3 py-1 text-xs font-medium text-accent-ink hover:brightness-110">
               Open settings
             </button>
           )}
@@ -39,7 +39,7 @@ export function ErrorNote({ text, onRetry }: { text: string; onRetry?: () => voi
 export function ConnectBanner() {
   return (
     <div className="fade-up flex items-center gap-3 rounded-xl border border-line bg-panel-hover p-3.5">
-      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-white">
+      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-accent-ink">
         <Plug size={17} />
       </span>
       <div className="min-w-0 flex-1">
@@ -48,7 +48,7 @@ export function ConnectBanner() {
       </div>
       <button
         onClick={openSettings}
-        className="shrink-0 rounded-lg bg-accent px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-accent-strong"
+        className="shrink-0 rounded-lg rubber px-3.5 py-1.5 text-xs font-medium text-accent-ink transition-colors"
       >
         Set up
       </button>
@@ -64,7 +64,7 @@ export function PageHeader(props: { id: PageId; subtitle?: string; right?: React
         <Icon size={20} strokeWidth={1.9} />
       </span>
       <div className="min-w-0 flex-1">
-        <h1 className="font-serif text-[22px] leading-tight tracking-[-0.3px]">{label}</h1>
+        <h1 className="text-[22px] leading-tight">{label}</h1>
         <p className="truncate text-xs text-mute">{props.subtitle ?? desc}</p>
       </div>
       {props.right}

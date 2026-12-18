@@ -12,7 +12,7 @@ import type { ToolId } from './meta';
 import { ConnectBanner, ErrorNote, PageHeader } from './ui';
 
 const user = (content: ChatTurn['content']): ChatTurn[] => [{ role: 'user', content }];
-const label = 'text-[11px] font-semibold uppercase tracking-wide text-mute';
+const label = 'text-xs font-medium text-mute';
 
 function ToolPage(props: { id: ToolId; settings: Settings; children: React.ReactNode }) {
   const ready = isConfigured(props.settings);
@@ -44,7 +44,7 @@ function RunButton(props: { gen: Generator; settings: Settings; disabled?: boole
       onClick={props.onRun}
       disabled={!isConfigured(props.settings) || props.disabled}
       title="Cmd or Ctrl + Enter"
-      className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-medium text-white transition hover:bg-accent-strong active:scale-95 disabled:bg-panel-hover disabled:text-mute"
+      className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg rubber px-4 text-sm font-medium text-accent-ink transition disabled:bg-panel-hover disabled:text-mute"
     >
       <Sparkles size={14} /> {props.label}
     </button>
@@ -396,7 +396,7 @@ export function OcrTab({ settings, active }: { settings: Settings; active: boole
           </span>
           <span>
             <span className="block text-sm font-medium">Drop an image here</span>
-            <span className="mt-0.5 block text-xs text-mute">or click to browse, or paste with Cmd or Ctrl + V</span>
+            <span className="mt-0.5 block text-balance text-xs text-mute">or click to browse, or paste with Cmd or Ctrl + V</span>
           </span>
         </button>
       )}

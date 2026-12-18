@@ -10,7 +10,7 @@ type Status = { kind: 'idle' } | { kind: 'busy' } | { kind: 'ok'; text: string }
 
 const field =
   'w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm outline-none transition placeholder:text-mute focus:border-accent/60 focus:ring-4 focus:ring-accent/10';
-const sub = 'text-[11px] font-semibold uppercase tracking-wide text-mute';
+const sub = 'text-xs font-medium text-mute';
 const norm = (url: string) => url.trim().replace(/\/+$/, '');
 
 /** Connection, model, and preferences. Edits save automatically. */
@@ -164,7 +164,9 @@ export default function SettingsView() {
         <button
           onClick={connect}
           disabled={status.kind === 'busy' || !draft.baseUrl.trim()}
-          className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-accent text-sm font-medium text-white transition hover:bg-accent-strong active:scale-[0.99] disabled:bg-panel-hover disabled:text-mute"
+          className={`mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg text-sm font-medium transition disabled:bg-panel-hover disabled:text-mute ${
+            connected ? 'bg-surface text-ink shadow-sm hover:bg-panel' : 'rubber text-accent-ink'
+          }`}
         >
           {status.kind === 'busy' && <Loader2 size={15} className="animate-spin" />}
           {status.kind === 'busy' ? 'Connecting…' : connected ? 'Reconnect' : 'Connect'}
@@ -255,7 +257,7 @@ function StatusCard({ ready, provider, model }: { ready: boolean; provider: stri
       }`}
     >
       <span
-        className={`grid size-9 shrink-0 place-items-center rounded-full text-white ${ready ? 'bg-success' : 'bg-accent'}`}
+        className={`grid size-9 shrink-0 place-items-center rounded-full text-accent-ink ${ready ? 'bg-success' : 'bg-accent'}`}
       >
         {ready ? <Check size={18} strokeWidth={2.6} /> : <span className="text-sm font-semibold">3</span>}
       </span>
@@ -273,7 +275,7 @@ function Step(props: { n: number; title: string; done: boolean; children: React.
       <h2 className="mb-3 flex items-center gap-2.5 text-sm font-medium">
         <span
           className={`grid size-6 place-items-center rounded-full text-xs ${
-            props.done ? 'bg-success text-white' : 'bg-panel text-mute'
+            props.done ? 'bg-success text-accent-ink' : 'bg-panel text-mute'
           }`}
         >
           {props.done ? <Check size={13} strokeWidth={3} /> : props.n}
@@ -290,18 +292,18 @@ function ProviderTile(props: { label: string; color: string; active: boolean; on
     <button
       onClick={props.onClick}
       aria-pressed={props.active}
-      className={`relative flex flex-col items-center gap-1.5 rounded-xl border px-1 py-2.5 text-xs transition ${
+      className={`relative flex min-w-0 flex-col items-center gap-1.5 rounded-xl border px-1 py-2.5 text-xs transition ${
         props.active
           ? 'border-accent bg-accent-soft font-medium ring-4 ring-accent/10'
           : 'border-line hover:-translate-y-px hover:border-accent/40 hover:shadow-sm'
       }`}
     >
-      <span className="grid size-8 place-items-center rounded-lg text-sm font-bold text-white" style={{ background: props.color }}>
+      <span className="grid size-8 place-items-center rounded-lg text-sm font-bold text-accent-ink" style={{ background: props.color }}>
         {props.label[0]}
       </span>
-      {props.label}
+      <span className="max-w-full text-balance leading-tight">{props.label}</span>
       {props.active && (
-        <span className="absolute right-1.5 top-1.5 grid size-4 place-items-center rounded-full bg-accent text-white">
+        <span className="absolute right-1.5 top-1.5 grid size-4 place-items-center rounded-full bg-accent text-accent-ink">
           <Check size={10} strokeWidth={3} />
         </span>
       )}

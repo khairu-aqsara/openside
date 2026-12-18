@@ -36,7 +36,7 @@ export default function Shell() {
   );
 
   return (
-    <div className="flex h-screen bg-surface text-ink">
+    <div className="flex h-screen bg-paper text-ink">
       <nav className="flex w-[62px] shrink-0 flex-col items-center gap-0.5 border-r border-line bg-panel py-3">
         <div className="mb-3">
           <Logo size={34} />
@@ -90,7 +90,7 @@ function RailButton(props: { id: PageId; on: boolean; onClick: () => void; dot?:
       {on && <span className="absolute left-0 top-2.5 h-8 w-[3px] rounded-r-full bg-accent" />}
       <span
         className={`relative grid size-10 place-items-center rounded-xl transition ${
-          on ? 'bg-panel-hover text-accent' : 'text-mute group-hover:bg-panel-hover group-hover:text-ink'
+          on ? 'bg-surface text-accent shadow-sm' : 'text-mute group-hover:bg-panel-hover group-hover:text-ink'
         }`}
       >
         <Icon size={20} strokeWidth={on ? 2.2 : 1.8} />

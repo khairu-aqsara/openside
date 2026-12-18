@@ -51,7 +51,7 @@ export function Dots() {
   return (
     <span className="inline-flex gap-1 py-1" aria-label="Writing">
       {[0, 150, 300].map((d) => (
-        <span key={d} className="size-1.5 animate-bounce rounded-full bg-mute" style={{ animationDelay: `${d}ms` }} />
+        <span key={d} className="size-1.5 animate-pulse rounded-full bg-mute" style={{ animationDelay: `${d}ms` }} />
       ))}
     </span>
   );
@@ -65,7 +65,7 @@ export function PageError({ text }: { text: string }) {
       <div className="min-w-0">
         <p>{text}</p>
         {text.includes('Settings') && (
-          <button onClick={openOptions} className="mt-1.5 rounded-lg bg-danger px-2.5 py-1 font-medium text-white hover:brightness-110">
+          <button onClick={openOptions} className="mt-1.5 rounded-lg bg-danger px-2.5 py-1 font-medium text-accent-ink hover:brightness-110">
             Open settings
           </button>
         )}
