@@ -5,6 +5,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { Logo } from '@/components/Logo';
+import { Pill } from '@/components/Pill';
 import { needsTone, renderPrompt, type Prompt } from '@/lib/prompts';
 import { openOptions, streamRemote } from '@/lib/remote';
 import { pageToolsItem, promptsItem, settingsItem } from '@/lib/storage';
@@ -32,6 +33,10 @@ const PROMPT_ICONS: Record<string, LucideIcon> = {
   continue: PenLine,
 };
 const iconOf = (p: Prompt) => PROMPT_ICONS[p.id] ?? Sparkle;
+
+/** Prompts whose result card has a Tone pill. Natural keeps the tone of the text. */
+const TONE_PILL = ['improve', 'translate'];
+const hasTonePill = (p: Prompt | null): p is Prompt => !!p && TONE_PILL.includes(p.id) && !needsTone(p);
 
 interface Run {
   title: string;
@@ -127,9 +132,10 @@ export default function SelectionToolbar() {
     setCopied(false);
     setRun(r);
     const text = picked.text.slice(0, 20000);
-    const content = r.prompt
+    let content = r.prompt
       ? renderPrompt(r.prompt, { text, language: settings?.language ?? 'English', tone: r.tone })
       : `${r.instruction}\n\nText:\n${text}`;
+    if (hasTonePill(r.prompt) && r.tone && r.tone !== 'Natural') content = `Use a ${r.tone.toLowerCase()} tone.\n\n${content}`;
     void gen.run([{ role: 'user', content }]);
   };
   const choose = (p: Prompt, tone?: string) => {
@@ -257,6 +263,9 @@ export default function SelectionToolbar() {
           <header className="flex shrink-0 items-center gap-2 border-b border-line py-2 pl-3 pr-1.5">
             <Logo size={18} />
             <span className="min-w-0 flex-1 truncate font-medium">{run.title}</span>
+            {hasTonePill(run.prompt) && (
+              <Pill name="Tone" value={run.tone ?? 'Natural'} onChange={(tone) => start({ ...run, tone })} options={['Natural', ...TONES]} />
+            )}
             <IconBtn label="Close" onClick={close}>
               <X size={15} />
             </IconBtn>
