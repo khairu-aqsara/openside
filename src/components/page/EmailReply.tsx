@@ -13,7 +13,7 @@ import { useStored } from '@/lib/useSettings';
 import { Dots, IconBtn, PageError, panel, panelShadow } from './kit';
 
 const site = mailSite();
-const label = 'text-[11px] font-semibold uppercase tracking-wide text-mute';
+const label = 'text-xs font-medium text-mute';
 
 /** The AI Reply button on an open email, and the panel that drafts the reply. */
 export default function EmailReply() {
@@ -209,7 +209,7 @@ export default function EmailReply() {
                   type="submit"
                   disabled={!input.trim()}
                   aria-label="Write reply"
-                  className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-white transition-colors hover:bg-accent-strong disabled:bg-panel-hover disabled:text-mute"
+                  className="grid size-8 shrink-0 place-items-center rounded-full rubber text-accent-ink transition-colors disabled:bg-panel-hover disabled:text-mute"
                 >
                   <ArrowUp size={15} />
                 </button>
@@ -244,7 +244,7 @@ export default function EmailReply() {
                     <button
                       disabled={!draft.output}
                       onClick={insert}
-                      className="rounded-lg bg-accent px-4 py-1.5 text-xs font-medium text-white hover:bg-accent-strong disabled:bg-panel-hover disabled:text-mute"
+                      className="rounded-lg rubber px-4 py-1.5 text-xs font-medium text-accent-ink disabled:bg-panel-hover disabled:text-mute"
                     >
                       Insert
                     </button>

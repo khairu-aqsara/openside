@@ -76,7 +76,7 @@ export default function PromptsView() {
           <h2 className="text-sm font-semibold">Prompts</h2>
           <button
             onClick={() => setEditing('new')}
-            className="flex items-center gap-1 rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-accent-strong"
+            className="flex items-center gap-1 rounded-lg rubber px-3 py-1.5 text-xs font-medium text-accent-ink transition-colors"
           >
             <Plus size={13} /> Add prompt
           </button>
@@ -171,7 +171,7 @@ function PromptForm(props: { initial: Prompt; onSave: (p: Prompt) => void; onCan
         <button
           disabled={!valid}
           onClick={() => props.onSave({ ...props.initial, name: name.trim(), template: template.trim() })}
-          className="rounded-lg bg-accent px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-accent-strong disabled:bg-panel-hover disabled:text-mute"
+          className="rounded-lg rubber px-3.5 py-1.5 text-xs font-medium text-accent-ink transition-colors disabled:bg-panel-hover disabled:text-mute"
         >
           Save
         </button>

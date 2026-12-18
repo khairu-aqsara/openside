@@ -74,7 +74,7 @@ Limits: 10 files per message, 20 MB per file, and 100,000 characters of text per
 
 ### Appearance
 
-The design follows [`DESIGN.md`](DESIGN.md): a cream canvas, a coral accent, and serif headings. Light is the default. **Settings → Preferences → Appearance** also has Dark and System.
+The design follows [`DESIGN.md`](DESIGN.md): the Bloom theme, with warm off-white paper, umber ink, a terracotta accent, and the Ranade typeface. Light is the default. **Settings → Preferences → Appearance** also has Dark and System.
 
 ## Supported providers
 
@@ -88,11 +88,11 @@ OpenSide works with any API that is compatible with the OpenAI Chat Completions 
 | DeepSeek | `https://api.deepseek.com/v1` |
 | Groq | `https://api.groq.com/openai/v1` |
 | Ollama (local) | `http://localhost:11434/v1` |
-| CommandCode | `https://api.commandcode.ai/provider/v1` |
+| Command Code | `https://api.commandcode.ai/provider/v1` |
 
 For any other compatible endpoint, enter its base URL.
 
-**CommandCode:** OpenSide sends a `CommandCode-Session-Id` header to `commandcode.ai` hosts. A chat keeps one session ID for all its messages. Each tool run, selection toolbar run, and AI Reply gets a new session ID. Other providers do not get this header.
+**Command Code:** OpenSide sends a `CommandCode-Session-Id` header to `commandcode.ai` hosts. A chat keeps one session ID for all its messages. Each tool run, selection toolbar run, and AI Reply gets a new session ID. Other providers do not get this header.
 
 **Ollama:** start Ollama with `OLLAMA_ORIGINS="chrome-extension://*"` so it accepts requests from the extension.
 
@@ -159,7 +159,7 @@ Settings save automatically.
 - pdf.js for PDF text
 - idb-keyval for chat history
 - lucide-react for icons
-- Source Serif 4 for serif text
+- Ranade from Fontshare, bundled with the extension
 
 ### Project structure
 
@@ -213,7 +213,7 @@ The content scripts run on all sites for the selection toolbar and the Chat page
 
 - The Gmail and Outlook page selectors can break when those sites change their markup.
 - The selection toolbar shows results as plain text, not Markdown.
-- The in-page tools cannot load the bundled serif font, so they use Georgia.
+- The in-page tools cannot load the bundled Ranade font, so they use the system sans.
 - Code blocks without a language tag are not highlighted.
 - Word, Excel, and scanned PDF files cannot be attached.
 - Chat cannot read a PDF that is open in Chrome's PDF viewer. Download the PDF and attach it instead.

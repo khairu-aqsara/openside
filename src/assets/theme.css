@@ -1,25 +1,54 @@
-/* Tokens from DESIGN.md: cream canvas, warm ink, coral accent, warm dark surfaces. */
+/* Tokens from DESIGN.md: Bloom. Warm off-white paper, umber ink, one terracotta signal, Ranade, raised sheets lit from above. */
 @theme {
-  --color-surface: #faf9f5;
-  --color-panel: #f5f0e8;
-  --color-panel-hover: #efe9de;
-  --color-line: #e6dfd8;
-  --color-ink: #141413;
-  --color-mute: #6c6a64;
-  --color-accent: #cc785c;
-  --color-accent-strong: #a9583e;
-  --color-accent-soft: #f6e9e2;
-  --color-success: #5db872;
-  --color-danger-soft: #f8e7e4;
-  --color-danger: #c64545;
-  --color-code: #1f1e1b;
-  --color-code-head: #252320;
-  --color-code-line: #34312c;
-  --color-code-ink: #faf9f5;
-  --color-code-mute: #a09d96;
-  --font-sans: Inter, StyreneB, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: Copernicus, "Tiempos Headline", "Source Serif 4", Georgia, "Times New Roman", serif;
+  /* Ground, raised sheet, and the second neutral for the rail, pills, and wells. */
+  --color-paper: oklch(97% 0.01 72);
+  --color-surface: oklch(98.7% 0.007 78);
+  --color-panel: oklch(94.6% 0.013 70);
+  --color-panel-hover: oklch(91.5% 0.016 66);
+  --color-line: oklch(21% 0.024 40 / 0.1);
+  --color-ink: oklch(21% 0.024 40);
+  --color-mute: oklch(49% 0.02 56);
+  --color-accent: oklch(53% 0.145 36);
+  --color-accent-strong: oklch(45% 0.13 33);
+  --color-accent-soft: oklch(53% 0.145 36 / 0.11);
+  --color-accent-ink: oklch(98.5% 0.008 72);
+  --color-focus: oklch(53% 0.145 36);
+  --color-success: oklch(55% 0.11 150);
+  --color-danger-soft: oklch(52% 0.19 27 / 0.1);
+  --color-danger: oklch(52% 0.19 27);
+  /* The primary control is terracotta rubber, lit from the top. */
+  --color-rubber: oklch(55% 0.15 34);
+  --color-rubber-hi: oklch(66% 0.125 42);
+  --color-rubber-lo: oklch(43% 0.125 31);
+  --color-hi: oklch(99.6% 0.006 80 / 0.75);
+  --color-shade: oklch(30% 0.06 40 / 0.28);
+  /* Code blocks are umber windows in both themes. */
+  --color-code: oklch(24% 0.02 45);
+  --color-code-head: oklch(28% 0.022 45);
+  --color-code-line: oklch(34% 0.022 45);
+  --color-code-ink: oklch(96% 0.01 72);
+  --color-code-mute: oklch(70% 0.02 60);
+  --font-sans: Ranade, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --tracking-display: -0.024em;
+  /* Raised warm surfaces in place of hairline boxes. The values live in --raise-* so the dark theme can change them. */
+  --raise-1: 0 0 0 1px oklch(21% 0.024 40 / 0.05), 0 1px 2px oklch(21% 0.024 40 / 0.06), 0 14px 28px -18px oklch(21% 0.024 40 / 0.28);
+  --raise-2: 0 0 0 1px oklch(21% 0.024 40 / 0.05), 0 2px 4px oklch(21% 0.024 40 / 0.07), 0 28px 56px -28px oklch(45% 0.1 40 / 0.34);
+  --shadow-sm: var(--raise-1);
+  --shadow-md: var(--raise-2);
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 18px;
+}
+
+/* The primary action: a terracotta rubber cap, domed and lit from above. It sinks 1px when pressed. */
+@utility rubber {
+  background-image: radial-gradient(130% 150% at 50% 0%, var(--color-rubber-hi), var(--color-rubber) 52%, var(--color-rubber-lo));
+  color: var(--color-accent-ink);
+  box-shadow: inset 0 1px 0.5px var(--color-hi), 0 4px 10px -4px var(--color-shade);
+  &:hover:not(:disabled) { filter: brightness(1.06); }
+  &:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 1px 2px var(--color-shade); }
+  &:disabled { background-image: none; box-shadow: none; }
 }
 
 :root,
@@ -27,21 +56,27 @@
   color-scheme: light;
 }
 
-/* lib/theme.ts sets data-theme on <html>, or on the shadow host of the in-page tools. */
+/* lib/theme.ts sets data-theme on <html>, or on the shadow host of the in-page tools. Bloom by lamplight: umber ground, warm ink. */
 :root[data-theme="dark"],
 :host([data-theme="dark"]) {
   color-scheme: dark;
-  --color-surface: #181715;
-  --color-panel: #1f1e1b;
-  --color-panel-hover: #252320;
-  --color-line: #34312c;
-  --color-ink: #faf9f5;
-  --color-mute: #a09d96;
-  --color-accent: #cc785c;
-  --color-accent-strong: #e09a80;
-  --color-accent-soft: #33251f;
-  --color-danger-soft: #3a201e;
-  --color-danger: #e47c7c;
-  --color-code: #12110f;
-  --color-code-head: #1f1e1b;
+  --color-paper: oklch(19% 0.014 45);
+  --color-surface: oklch(23.5% 0.016 45);
+  --color-panel: oklch(21.5% 0.015 45);
+  --color-panel-hover: oklch(28% 0.018 45);
+  --color-line: oklch(96% 0.01 72 / 0.1);
+  --color-ink: oklch(95% 0.01 72);
+  --color-mute: oklch(72% 0.02 60);
+  --color-accent: oklch(68% 0.13 42);
+  --color-accent-strong: oklch(76% 0.11 48);
+  --color-accent-soft: oklch(68% 0.13 42 / 0.16);
+  --color-focus: oklch(72% 0.12 45);
+  --color-danger-soft: oklch(62% 0.16 27 / 0.16);
+  --color-danger: oklch(70% 0.14 27);
+  --color-hi: oklch(99.6% 0.006 80 / 0.35);
+  --color-shade: oklch(5% 0.01 40 / 0.5);
+  --color-code: oklch(16% 0.012 45);
+  --color-code-head: oklch(21.5% 0.015 45);
+  --raise-1: 0 0 0 1px oklch(96% 0.01 72 / 0.07), 0 14px 28px -18px oklch(5% 0.01 40 / 0.7);
+  --raise-2: 0 0 0 1px oklch(96% 0.01 72 / 0.08), 0 28px 56px -28px oklch(5% 0.01 40 / 0.8);
 }

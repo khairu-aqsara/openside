@@ -1,3 +1,7 @@
+/* Hallmark · shape: app screen · genre: atmospheric · theme: Bloom (by request) · redesign: restyle
+ * nav: kept (the selection toolbar) · signature: kept (the result card) · states: streaming, error, full
+ * axes: light/grotesk-sans/warm · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H3 E3 S3 R3 V3 · weakest: S, a shadow root cannot load Ranade, so the in-page tools use the system sans */
 @import "tailwindcss";
 @import "./theme.css";
 
@@ -13,9 +17,9 @@
   --text-base: 16px;
   --text-base--line-height: 24px;
   --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-lg: 10px;
   --radius-xl: 12px;
-  --radius-2xl: 16px;
+  --radius-2xl: 18px;
 }
 
 /* Chrome ignores @property inside a shadow root, so give the Tailwind variables their start values here. */
@@ -36,7 +40,7 @@
     --tw-inset-ring-shadow: 0 0 #0000;
     --tw-ring-inset: initial;
     --tw-ring-offset-width: 0px;
-    --tw-ring-offset-color: #fff;
+    --tw-ring-offset-color: var(--color-surface);
     --tw-ring-offset-shadow: 0 0 #0000;
     --tw-translate-x: 0;
     --tw-translate-y: 0;
@@ -57,6 +61,10 @@
     --tw-tracking: initial;
     --tw-leading: initial;
   }
+}
+
+@layer base {
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 }
 
 @keyframes os-pop {

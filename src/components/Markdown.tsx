@@ -32,7 +32,7 @@ export function Markdown({ children, onTime }: { children: string; onTime?: (sec
                 type="button"
                 title="Play from here"
                 onClick={() => onTime(Number(href.slice(3)))}
-                className="inline-flex items-center gap-0.5 rounded-md bg-accent-soft px-1.5 align-baseline font-mono text-[12px] font-medium text-accent transition-colors hover:bg-accent hover:text-white"
+                className="inline-flex items-center gap-0.5 rounded-md bg-accent-soft px-1.5 align-baseline font-mono text-[12px] font-medium text-accent transition-colors hover:bg-accent hover:text-accent-ink"
               >
                 <Play size={9} fill="currentColor" />
                 {children}
