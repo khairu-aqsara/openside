@@ -88,8 +88,11 @@ OpenSide works with any API that is compatible with the OpenAI Chat Completions 
 | DeepSeek | `https://api.deepseek.com/v1` |
 | Groq | `https://api.groq.com/openai/v1` |
 | Ollama (local) | `http://localhost:11434/v1` |
+| CommandCode | `https://api.commandcode.ai/provider/v1` |
 
 For any other compatible endpoint, enter its base URL.
+
+**CommandCode:** OpenSide sends a `CommandCode-Session-Id` header to `commandcode.ai` hosts. A chat keeps one session ID for all its messages. Each tool run, selection toolbar run, and AI Reply gets a new session ID. Other providers do not get this header.
 
 **Ollama:** start Ollama with `OLLAMA_ORIGINS="chrome-extension://*"` so it accepts requests from the extension.
 

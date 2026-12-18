@@ -28,6 +28,7 @@ export const PRESETS: Array<{ label: string; baseUrl: string; keyUrl?: string; c
   { label: 'DeepSeek', baseUrl: 'https://api.deepseek.com/v1', keyUrl: 'https://platform.deepseek.com/api_keys', color: '#4d6bfe' },
   { label: 'Groq', baseUrl: 'https://api.groq.com/openai/v1', keyUrl: 'https://console.groq.com/keys', color: '#f55036' },
   { label: 'Ollama', baseUrl: 'http://localhost:11434/v1', color: '#52525b' },
+  { label: 'CommandCode', baseUrl: 'https://api.commandcode.ai/provider/v1', color: '#18181b' },
 ];
 
 export const LANGUAGES = [

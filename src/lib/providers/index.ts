@@ -40,6 +40,15 @@ function authHeaders(apiKey: string): Record<string, string> {
   return apiKey.trim() ? { Authorization: `Bearer ${apiKey.trim()}` } : {};
 }
 
+/**
+ * CommandCode needs one session ID per conversation, so requests in that conversation share
+ * its prompt cache. Other providers do not get the header: a custom header can make an
+ * endpoint without host access refuse the CORS preflight.
+ */
+function sessionHeaders(baseUrl: string, sessionId: string): Record<string, string> {
+  return new URL(trimSlash(baseUrl)).hostname.endsWith('commandcode.ai') ? { 'CommandCode-Session-Id': sessionId } : {};
+}
+
 const STATUS_HINTS: Record<number, string> = {
   401: 'Check your API key in Settings.',
   403: 'Your key has no access to this model or endpoint.',
@@ -58,7 +67,9 @@ async function failIfBad(res: Response): Promise<void> {
   } catch {
     // Not JSON, keep the plain text.
   }
-  const hint = STATUS_HINTS[res.status] ?? (res.status >= 500 ? 'The provider has a problem. Try again later.' : '');
+  const hint = body.includes('session_id_required')
+    ? 'The endpoint needs a session ID. OpenSide sends one only to commandcode.ai hosts.'
+    : (STATUS_HINTS[res.status] ?? (res.status >= 500 ? 'The provider has a problem. Try again later.' : ''));
   throw new Error([`${detail || 'Request failed.'} (${res.status})`, hint].filter(Boolean).join(' '));
 }
 
@@ -93,17 +104,28 @@ export interface StreamOptions {
   settings: Settings;
   messages: ChatTurn[];
   signal?: AbortSignal;
+  /** Same value for every request of one conversation. A one-shot request gets a new value. */
+  sessionId?: string;
 }
 
 /** Streams the assistant reply from an OpenAI-compatible /chat/completions route. */
-export async function* streamChat({ settings, messages, signal }: StreamOptions): AsyncGenerator<string> {
+export async function* streamChat({
+  settings,
+  messages,
+  signal,
+  sessionId = crypto.randomUUID(),
+}: StreamOptions): AsyncGenerator<string> {
   const system = settings.systemPrompt.trim();
   let res: Response;
   try {
     res = await fetch(`${trimSlash(settings.baseUrl)}/chat/completions`, {
       method: 'POST',
       signal,
-      headers: { 'Content-Type': 'application/json', ...authHeaders(settings.apiKey) },
+      headers: {
+        'Content-Type': 'application/json',
+        ...authHeaders(settings.apiKey),
+        ...sessionHeaders(settings.baseUrl, sessionId),
+      },
       body: JSON.stringify({
         model: settings.model,
         stream: true,

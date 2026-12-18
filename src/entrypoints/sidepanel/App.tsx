@@ -113,6 +113,7 @@ export default function App() {
         const stream = streamChat({
           settings,
           signal: controller.signal,
+          sessionId: current.id,
           messages: history.map(toTurn),
         });
         for await (const chunk of stream) {
